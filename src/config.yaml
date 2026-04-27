@@ -1,0 +1,67 @@
+# Dataset
+train_path: ../Dataset/zs-csd/train_data.json
+dev_path: ../Dataset/zs-csd/dev_data.json
+test_path: ../Dataset/zs-csd/test_data.json
+
+# Encoder
+plm: roberta
+bert_dir: hfl/chinese-roberta-wwm-ext
+
+# Training
+epoch_size: 20
+scheduler_epoch_size: 20
+batchsize: 16
+patience: 10
+max_grad_norm: 1.0
+warmup_proportion: 0.1
+gradient_accumulation_steps: 1
+adam_epsilon: 1e-8
+warmup_steps: 0
+enable_probe: false
+ema_enabled: true
+ema_decay: 0.9
+label_smoothing: 0.0
+pcl_loss_scale: 1.0
+
+# TCBAE
+tcbae_score_mode: tri_linear
+tcbae_use_c2q: true
+tcbae_use_q2c: false
+tcbae_dropout: 0.1
+tcbae_residual_alpha: 0.45
+tcbae_readout_mode: mean_pool
+tcbae_mask_token_id: 103
+
+# SRTE
+srte_window_past: 2
+srte_window_future: 1
+srte_layers: 2
+srte_num_bases: 4
+srte_dropout: 0.1
+srte_residual_alpha: 0.5
+srte_max_speakers: 6
+srte_density_target: 0.82
+srte_min_window: 1
+srte_distance_decay: 0.8
+srte_edge_dropout: 0.0
+
+# ACSR
+acsr_attention_channels: 128
+acsr_global_context: false
+acsr_residual_alpha: 0.38
+acsr_dropout: 0.0
+acsr_suffix_len: 2
+acsr_use_anchor_query: true
+acsr_gate_bias: -1.6
+acsr_std_weight: 1.0
+acsr_use_dual_span: false
+acsr_context_gate_bias: 1.0
+acsr_recency_bias_scale: 0.25
+acsr_use_adaptive_recency: true
+acsr_recency_gate_bias: 0.1
+acsr_attention_temperature: 1.0
+acsr_use_adaptive_temperature: false
+acsr_temperature_min: 0.7
+acsr_temperature_max: 1.3
+acsr_temperature_gate_bias: 0.0
+acsr_length_gate_power: 0.6
